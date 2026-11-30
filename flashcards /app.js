@@ -114,8 +114,90 @@ function startApp() {
     document.getElementById("card").onmouseout = unhighlightCard;
 
     document.addEventListener("keydown", checkKey);
+    
+    showCountdown();
+    updateScore();
+
+    document.getElementById("shuffleBtn").addEventListener("click", shuffleCard);
+
+    document.getElementById("gotBtn").addEventListener("click", markGot);
+
+    document.getElementById("missBtn").addEventListener("click", markMissed);
+
+    document.getElementById("resetBtn").addEventListener("click", resetScore);
+
 }
 
+//checkpoint 4
+//1C
+let gotIt = 0;
+let missed = 0;
+//2C
+function getRandom(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+//2C, 3C
+  function shuffleCard() {
+    current = getRandom(0, deck.length - 1);
+    showCard(current);
+}
+//1G, 2B
+let percentage = (gotIt / total) * 100;
 
+ let message = gotIt + " of " + total + " correct (" + percentage.toFixed(1) + "%). ";
 
-  
+        if (percentage >= 90) {
+            message = message + "Exam ready!";
+        } 
+        else if (percentage >= 70) {
+            message = message + "Almost there. Keep flipping.";
+        } 
+        else {
+            message = message + "Flip your missed cards again.";
+        }
+
+        document.getElementById("scoreMsg").textContent = message;
+    }
+}
+//1D
+function markGot() {
+    gotIt += 1;
+    updateScore();
+    nextCard();
+}
+function markMissed() {
+    missed += 1;
+    updateScore();
+    nextCard();
+}
+//1B
+function resetScore() {
+    let answer = confirm("Reset your score to 0?");
+
+    if (answer === true) {
+        gotIt = 0;
+        missed = 0;
+        updateScore();
+    }
+}
+//3E
+function showCountdown() {
+    let today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    let examDay = new Date(EXAM_DATE);
+    examDay.setHours(0, 0, 0, 0);
+
+    let examDateText = examDay.toLocaleDateString("en-US");
+
+    let days = Math.ceil((examDay - today) / (1000 * 60 * 60 * 24));
+
+    if (days <= 0) {
+        document.getElementById("countdown").textContent =
+            "Exam day is here (" + examDateText + "). You've got this!";
+    } 
+    else {
+        document.getElementById("countdown").textContent =
+            days + " days until exam day (" + examDateText + ")";
+    }
+}
