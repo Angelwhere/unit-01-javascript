@@ -161,8 +161,7 @@ let percentage = (gotIt / total) * 100;
         }
 
         document.getElementById("scoreMsg").textContent = message;
-    }
-}
+    
 //1D
 function markGot() {
     gotIt += 1;
@@ -249,3 +248,5 @@ function searchDeck() {
             count + ' card(s) match "' + search + '"';
     }
 }
+
+//checkpoint 6
