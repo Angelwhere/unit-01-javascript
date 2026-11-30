@@ -126,6 +126,10 @@ function startApp() {
 
     document.getElementById("resetBtn").addEventListener("click", resetScore);
 
+    renderList();
+
+document.getElementById("searchBox").addEventListener("keyup", searchDeck);
+
 }
 
 //checkpoint 4
@@ -199,5 +203,49 @@ function showCountdown() {
     else {
         document.getElementById("countdown").textContent =
             days + " days until exam day (" + examDateText + ")";
+    }
+}
+//checkpoint 5
+//2D, 4C
+function renderList() {
+    let list = document.getElementById("cardList");
+
+    list.innerHTML = "";
+
+    for (let i = 0; i < deck.length; i++) {
+        let item = document.createElement("li");
+
+        item.textContent = deck[i].question + " [" + deck[i].objective + "]";
+
+        list.appendChild(item);
+    }
+    document.getElementById("cardCount").textContent = deck.length;
+}
+//4B, 5B
+function searchDeck() {
+    let search = document.getElementById("searchBox").value.trim().toLowerCase();
+
+    let list = document.getElementById("cardList");
+    let items = list.getElementsByTagName("li");
+
+    let count = 0;
+
+    for (let i = 0; i < items.length; i++) {
+        let question = deck[i].question.toLowerCase();
+
+        if (search !== "" && question.includes(search)) {
+            items[i].className = "match";
+            count++;
+        } 
+        else {
+            items[i].className = "";
+        }
+    }
+    if (search === "") {
+        document.getElementById("searchMsg").textContent = "";
+    } 
+    else {
+        document.getElementById("searchMsg").textContent =
+            count + ' card(s) match "' + search + '"';
     }
 }
