@@ -62,9 +62,59 @@ function Card(question, answer, objective) {
 ];
 
 deck.length
+//checkpoint 3
 
+//1C, 4B, 4C
+let current = 0;
+function showCard(index) {
+    document.getElementById("cardLabel").textContent = deck[index].getLabel();
+    document.getElementById("cardQuestion").textContent = deck[index].question;
+    document.getElementById("cardAnswer").textContent = deck[index].answer;
 
+    document.getElementById("cardAnswer").style.display = "none";
 
+    document.getElementById("cardNumber").textContent =  "Card " + (index + 1) + " of " + deck.length;
+}
+
+//4C
+function flipCard() {
+    let answer = document.getElementById("cardAnswer");
+
+    if (answer.style.display === "none") {
+        answer.style.display = "block";
+    } else {
+        answer.style.display = "none";
+    }
+}
+// 1D
+function nextCard() {
+    current = (current + 1) % deck.length;
+    showCard(current);
+}
+//4C
+function highlightCard() {
+    document.getElementById("card").className = "card highlight";
+}
+function unhighlightCard() {
+    document.getElementById("card").className = "card";
+}
+
+//4E
+function checkKey(event) {
+    if (event.key === "ArrowRight") {
+        nextCard();
+    }
+}
+function startApp() {
+    showCard(current);
+
+    document.getElementById("nextBtn").addEventListener("click", nextCard);
+
+    document.getElementById("card").onmouseover = highlightCard;
+    document.getElementById("card").onmouseout = unhighlightCard;
+
+    document.addEventListener("keydown", checkKey);
+}
 
 
 
