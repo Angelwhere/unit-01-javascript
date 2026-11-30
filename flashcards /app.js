@@ -49,19 +49,21 @@ function Card(question, answer, objective) {
 
 
   let deck = [
- new Card(
- '"5" + 3 ', "53", "1.1"
- ),
- new Card(
-  "2", "let a = 5; let b = a++; what is the value of b?", "5", "1.1",
- ),
- new Card(
-  "3", "typeof null", "object", "2.1",
- ),
-new Card(
-  "4", "typeof null",
-)
-]
+  new Card('What is the result of "5" + 3?', "'53' -- string concatenation", "1.1"),
+  new Card("What does the expression a++ do?", "Increments a after returning its value -- postfix", "1.1"),
+  new Card("What is the result of typeof null?", "'object' -- a bug in JavaScript", "2.1"),
+  new Card("What is the result of typeof NaN?", "'number' -- Not a Number is a number type", "2.1"),
+  new Card('What is the result of "5" == 5?', "true -- == converts types before comparing", "3.1"),
+  new Card('What is the result of "5" === 5?', "false -- === checks type and value", "3.1"),
+  new Card("What is the result of NaN === NaN?", "false -- NaN is not equal to anything, including itself", "3.1"),
+  new Card("What is the result of parseInt('3.9')?", "3 -- parseInt truncates decimals", "2.1"),
+  new Card("What is the type returned by toFixed?", "'string' -- converts number to string with fixed decimals", "2.1"),
+  new Card("What is the result of Math.round(-2.5)?", "-2 -- rounds to nearest integer", "2.4")
+];
+
+deck.length
+
+
 
 
 
